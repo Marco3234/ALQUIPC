@@ -1,0 +1,104 @@
+/* Estilos básicos con enfoque en claridad y accesibilidad */
+:root{
+  --bg:#0b1020;
+  --card:#121a34;
+  --muted:#94a3b8;
+  --text:#e5e7eb;
+  --accent:#4f46e5;
+  --accent-2:#22c55e;
+  --danger:#ef4444;
+  --border:#243056;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
+  background: linear-gradient(180deg, #0a0f1f, #0f172a);
+  color:var(--text);
+}
+
+.app-header{
+  padding:2rem 1rem 1rem;
+  text-align:center;
+}
+.app-header h1{margin:0;font-size:2rem;letter-spacing:.5px}
+.app-header p{margin:.25rem 0;color:var(--muted)}
+
+.container{
+  width:min(1000px,92vw);
+  margin:0 auto 3rem;
+  display:grid;
+  gap:1rem;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:1rem;
+  padding:1rem 1.25rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+h2{
+  margin-top:0;
+  font-size:1.25rem;
+}
+
+.grid{
+  display:grid;
+  gap:1rem;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+}
+
+.field label{display:block;margin-bottom:.4rem}
+.field input,.field select{
+  width:100%;
+  padding:.65rem .75rem;
+  border-radius:.75rem;
+  border:1px solid var(--border);
+  background:#0b1330;
+  color:var(--text);
+}
+.field input:focus,.field select:focus{
+  outline:2px solid var(--accent);
+  border-color:transparent;
+}
+.hint{color:var(--muted);font-size:.85rem}
+
+.actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}
+.btn{
+  padding:.65rem .9rem;
+  border-radius:.75rem;
+  border:1px solid var(--border);
+  background:#0d1536;
+  color:var(--text);
+  cursor:pointer;
+}
+.btn:hover{filter:brightness(1.1)}
+.btn.primary{background:var(--accent);border:none}
+.btn.success{background:var(--accent-2);border:none}
+
+.error{color:var(--danger);min-height:1.25rem;margin:.5rem 0}
+
+#resultado-card .line{
+  display:flex;justify-content:space-between;gap:.75rem;
+  padding:.5rem 0;border-bottom:1px dashed var(--border);
+}
+#resultado-card .line:last-child{border-bottom:none}
+#resultado strong{font-weight:700}
+.badge{
+  display:inline-block;
+  padding:.2rem .5rem;border-radius:999px;
+  border:1px solid var(--border);font-size:.8rem;color:var(--muted);
+}
+
+.notes{margin:.25rem 0 0 1rem}
+.notes li{margin:.35rem 0;color:var(--muted)}
+
+.app-footer{
+  text-align:center;
+  color:var(--muted);
+  padding:1rem;
+}

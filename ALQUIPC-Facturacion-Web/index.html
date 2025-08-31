@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALQUIPC • Facturación de Alquiler de Equipos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>ALQUIPC</h1>
+    <p>Facturación de alquiler de equipos de cómputo</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Datos del Alquiler</h2>
+      <form id="alquiler-form" novalidate>
+        <div class="grid">
+          <div class="field">
+            <label for="equipos">Número de equipos <span class="req">*</span></label>
+            <input type="number" id="equipos" name="equipos" min="2" step="1" required placeholder="Mínimo 2" />
+            <small class="hint">Mínimo 2 equipos</small>
+          </div>
+
+          <div class="field">
+            <label for="diasIniciales">Días iniciales <span class="req">*</span></label>
+            <input type="number" id="diasIniciales" name="diasIniciales" min="1" step="1" required placeholder="Ej. 3" />
+          </div>
+
+          <div class="field">
+            <label for="diasAdicionales">Días adicionales</label>
+            <input type="number" id="diasAdicionales" name="diasAdicionales" min="0" step="1" value="0" />
+            <small class="hint">2% de descuento por día adicional</small>
+          </div>
+
+          <div class="field">
+            <label for="opcion">Opción de alquiler <span class="req">*</span></label>
+            <select id="opcion" name="opcion" required>
+              <option value="">-- Selecciona --</option>
+              <option value="ciudad">Dentro de la ciudad</option>
+              <option value="fuera">Fuera de la ciudad</option>
+              <option value="establecimiento">Dentro del establecimiento</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">Calcular</button>
+          <button type="button" id="btn-limpiar" class="btn">Limpiar</button>
+          <button type="button" id="btn-copiar" class="btn">Copiar resumen</button>
+        </div>
+        <p id="form-error" class="error" role="alert" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="card" id="resultado-card" hidden>
+      <h2>Resultado</h2>
+      <div id="resultado"></div>
+    </section>
+
+    <section class="card">
+      <h2>Acerca del cálculo</h2>
+      <ul class="notes">
+        <li>Tarifa base: <strong>$35.000</strong> por equipo por día.</li>
+        <li>Fuera de la ciudad: <strong>+5%</strong> (servicio de domicilio).</li>
+        <li>Dentro del establecimiento: <strong>-5%</strong>.</li>
+        <li>Días adicionales: <strong>-2%</strong> sobre el valor de esos días.</li>
+        <li>No se imprime recibo; se genera un resumen para enviar por e-mail.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>© <span id="year"></span> ALQUIPC • Proyecto educativo</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
